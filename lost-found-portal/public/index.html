@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Lost & Found Portal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="/lost-found-portal/images/ChatGPT Image Jun 30, 2025, 10_42_45 PM.png" type="image/x-icon">
+  
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header Section */
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+    }
+
+    a {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Search and Filter Section */
+    .search-section {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      animation: slideUp 0.8s ease-out 0.2s both;
+    }
+
+    .search-container {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .search-bar {
+      padding: 15px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 50px;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+    }
+
+    .search-bar:focus {
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .filter-btn {
+      padding: 15px 25px;
+      background: #f8f9fa;
+      border: 2px solid #e0e0e0;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: #667eea;
+      border-color: #667eea;
+      color: white;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+      animation: slideUp 0.8s ease-out 0.4s both;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* Items Grid */
+    .items-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      animation: slideUp 0.8s ease-out 0.6s both;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    #item-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      min-height: 200px;
+    }
+
+    .item-card {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 20px;
+      border: 2px solid #e0e0e0;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .item-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      border-color: #667eea;
+    }
+
+    .item-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      background: #667eea;
+      color: white;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .item-tag.found {
+      background: #28a745;
+    }
+
+    .item-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .item-details {
+      color: #666;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .item-date {
+      color: #999;
+      font-size: 0.8rem;
+      margin-top: 10px;
+    }
+
+    /* Tips Section */
+    .tips-section {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-top: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      animation: slideUp 0.8s ease-out 0.8s both;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .tip-card {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    .tip-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .tip-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .tip-description {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+    }
+
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      opacity: 0.5;
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      from {
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .search-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #item-list {
+        grid-template-columns: 1fr;
+      }
+
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-section {
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header">
+      <h1>Lost & Found Items</h1>
+      <p class="subtitle">Helping reunite you with your belongings</p>
+      <a href="report.html">Report Lost/Found</a>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="search-section">
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search for items, locations, or descriptions..." id="searchInput">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="lost">Lost Only</button>
+        <button class="filter-btn" data-filter="found">Found Only</button>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+      <div class="stat-card">
+        <div class="stat-number" id="totalItems">0</div>
+        <div class="stat-label">Total Items</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="lostItems">0</div>
+        <div class="stat-label">Lost Items</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="foundItems">0</div>
+        <div class="stat-label">Found Items</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="reunitedItems">0</div>
+        <div class="stat-label">Reunited</div>
+      </div>
+    </div>
+
+    <!-- Items Container -->
+    <div class="items-container">
+      <h2 class="section-title">Recent Items</h2>
+      <div id="item-list">
+        <!-- Sample items for demonstration -->
+        <div class="item-card" data-type="lost">
+          <span class="item-tag">LOST</span>
+          <div class="item-title">iPhone 14 Pro - Black</div>
+          <div class="item-details">Lost near Central Library. Has a clear case with family photo.</div>
+          <div class="item-date">2 hours ago</div>
+        </div>
+        
+        <div class="item-card" data-type="found">
+          <span class="item-tag found">FOUND</span>
+          <div class="item-title">Brown Leather Wallet</div>
+          <div class="item-details">Found in Main Street Café. Contains credit cards and ID.</div>
+          <div class="item-date">5 hours ago</div>
+        </div>
+
+        <div class="item-card" data-type="lost">
+          <span class="item-tag">LOST</span>
+          <div class="item-title">Silver Bracelet</div>
+          <div class="item-details">Pandora charm bracelet, lost in City Park during morning jog.</div>
+          <div class="item-date">1 day ago</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="tips-section">
+      <h2 class="section-title">Helpful Tips</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">🔍</div>
+          <div class="tip-title">Search Thoroughly</div>
+          <div class="tip-description">Check recent items and use our search feature to find what you're looking for</div>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">📝</div>
+          <div class="tip-title">Detailed Descriptions</div>
+          <div class="tip-description">Provide clear details when reporting items to help with identification</div>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">⏰</div>
+          <div class="tip-title">Act Quickly</div>
+          <div class="tip-description">Report lost or found items as soon as possible for best results</div>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">🤝</div>
+          <div class="tip-title">Stay Connected</div>
+          <div class="tip-description">Check back regularly for updates on your reported items</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Update stats based on current items
+    function updateStats() {
+      const items = document.querySelectorAll('.item-card');
+      const lostItems = document.querySelectorAll('.item-card[data-type="lost"]');
+      const foundItems = document.querySelectorAll('.item-card[data-type="found"]');
+      
+      document.getElementById('totalItems').textContent = items.length;
+      document.getElementById('lostItems').textContent = lostItems.length;
+      document.getElementById('foundItems').textContent = foundItems.length;
+      document.getElementById('reunitedItems').textContent = Math.floor(Math.random() * 50) + 25; // Simulated data
+    }
+
+    // Filter functionality
+    function setupFilters() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const items = document.querySelectorAll('.item-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Update active button
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+
+          // Show/hide items based on filter
+          items.forEach(item => {
+            if (filter === 'all') {
+              item.style.display = 'block';
+            } else {
+              item.style.display = item.dataset.type === filter ? 'block' : 'none';
+            }
+          });
+        });
+      });
+    }
+
+    // Search functionality
+    function setupSearch() {
+      const searchInput = document.getElementById('searchInput');
+      const items = document.querySelectorAll('.item-card');
+
+      searchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+
+        items.forEach(item => {
+          const title = item.querySelector('.item-title').textContent.toLowerCase();
+          const details = item.querySelector('.item-details').textContent.toLowerCase();
+          
+          if (title.includes(searchTerm) || details.includes(searchTerm)) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    }
+
+    // Add hover effects to item cards
+    function setupItemInteractions() {
+      const items = document.querySelectorAll('.item-card');
+      
+      items.forEach(item => {
+        item.addEventListener('click', () => {
+          // Add a subtle animation when clicked
+          item.style.transform = 'scale(0.98)';
+          setTimeout(() => {
+            item.style.transform = 'translateY(-3px)';
+          }, 100);
+        });
+      });
+    }
+
+    // Initialize all functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStats();
+      setupFilters();
+      setupSearch();
+      setupItemInteractions();
+    });
+
+    // Add some dynamic behavior for demonstration
+    setInterval(() => {
+      document.getElementById('reunitedItems').textContent = Math.floor(Math.random() * 50) + 25;
+    }, 5000);
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
